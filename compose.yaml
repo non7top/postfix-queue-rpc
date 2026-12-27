@@ -1,0 +1,36 @@
+name: postfix-queue-rpc
+
+x-labels: &labels
+  local.repo: non7top/postfix-queue-rpc
+  local.purpose: dev and test runner
+  local.lifecycle: disposable
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: postfix-queue-rpc-dev
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    working_dir: /app
+    volumes:
+      - .:/app
+      - uv_cache:/uv-cache
+    labels:
+      <<: *labels
+
+volumes:
+  uv_cache:
+    name: postfix-queue-rpc_uv-cache
+    labels:
+      local.repo: non7top/postfix-queue-rpc
+      local.purpose: uv package cache
+      local.lifecycle: cache
+
+networks:
+  default:
+    name: postfix-queue-rpc-net
+    labels:
+      local.repo: non7top/postfix-queue-rpc
+      local.purpose: dev runner network
+      local.lifecycle: disposable

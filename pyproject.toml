@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "postfix-queue-rpc"
+version = "0.0.0"
+description = "Stateless internal RPC daemon wrapping Postfix postqueue and postsuper"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+    { name = "non7top" },
+]
+keywords = ["postfix", "mailu", "queue", "rpc", "uvx"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Email",
+]
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx==0.28.1",
+    "pytest==8.3.4",
+    "ruff==0.8.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/non7top/postfix-queue-rpc"
+Source = "https://github.com/non7top/postfix-queue-rpc"
+Issues = "https://github.com/non7top/postfix-queue-rpc/issues"
+
+[project.scripts]
+postfix-queue-rpc = "postfix_queue_rpc.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/postfix_queue_rpc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
