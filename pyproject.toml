@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "postfix-queue-rpc"
-version = "0.0.0"
+version = "0.1.0"
 description = "Stateless internal RPC daemon wrapping Postfix postqueue and postsuper"
 readme = "README.md"
 license = { file = "LICENSE" }
